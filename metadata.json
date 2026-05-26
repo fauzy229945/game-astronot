@@ -1,0 +1,6 @@
+{
+  "name": "Futuristic Spaceman 2D Game",
+  "description": "Sebuah game browser 2D bertema astronot futuristik dengan UI neon modern, sistem partikel, dan rintangan dinamis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

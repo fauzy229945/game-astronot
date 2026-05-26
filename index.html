@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Futuristic Spaceman 3D Game</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Deep Space Parallax Background effects -->
+    <div id="space-bg"></div>
+    <div id="nebula"></div>
+    <div class="grid-lines"></div>
+
+    <!-- Active Red Screen flash overlay on damage -->
+    <div id="damage-indicator" class="damage-overlay"></div>
+
+    <!-- Core Game Interface Box -->
+    <div class="game-container">
+      <!-- CRT Immersive scanlines overlay -->
+      <div class="scanlines"></div>
+      
+      <!-- Real-time HUD (Score, Health Bar, Level, Control Triggers) -->
+      <div class="hud-system">
+        <div class="hud-group">
+          <!-- Score Dashboard panel -->
+          <div class="hud-panel shadow-cyan">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+
+          <!-- Space Level Speed panel -->
+          <div class="hud-panel shadow-cyan">
+            <span class="hud-label">WAVE</span>
+            <span id="hud-level" class="hud-value">1</span>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <!-- Player Health Bar monitor panel -->
+          <div class="hud-panel health-panel shadow-magenta">
+            <span class="hud-label health-label">HEALTH</span>
+            <div class="health-bar-container">
+              <div id="health-bar" class="health-bar-fill"></div>
+              <div class="health-bar-glow"></div>
+            </div>
+          </div>
+
+          <!-- Utility Audio state toggle button -->
+          <div class="control-header-buttons">
+            <button id="btn-mute" class="btn-icon" title="Mute/Unmute Audio">
+              <!-- Inline Mute SVG indicator -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Menu Entrance Start Screen -->
+      <div id="menu-screen" class="overlay-screen">
+        <h1 class="menu-title">NEON FLIGHT 3D</h1>
+        <p class="menu-subtitle">SPACE FRONTIER WARP</p>
+        <p class="menu-description">
+          Terbanglah dalam simulator pertempuran ruang angkasa 3D modern! Hindari asteroid, hancurkan drone alien cybernetic, dan bertahan di dalam warp tunnel tak berujung dengan baju zirah Jetpack Plasma mutakhir.
+        </p>
+
+        <!-- Dynamic Keyboard controls manual info box -->
+        <div class="info-box">
+          <div class="info-item">
+            <div class="key-cap">WASD / PANAH</div>
+            <span class="key-desc">Kendalikan pergerakan astronot ke segala arah (Kiri, Kanan, Atas, Bawah)</span>
+          </div>
+          <div class="info-item">
+            <div class="key-cap">SPASI</div>
+            <span class="key-desc">Tahan tombol SPASI / klik tembak untuk meluncurkan meriam laser kembar ke kedalaman 3D</span>
+          </div>
+        </div>
+
+        <button id="btn-play" class="cyber-btn">MULAI GAME</button>
+      </div>
+
+      <!-- Game Over Final Statistics Screen -->
+      <div id="gameover-screen" class="overlay-screen hidden">
+        <h1 class="menu-title" style="color: var(--neon-magenta); text-shadow: var(--glow-shadow-magenta);">GAME OVER</h1>
+        <p class="menu-subtitle" style="color: #94a3b8; letter-spacing: 3px;">SIGNAL TERPUTUS</p>
+        
+        <!-- Score dashboard cards -->
+        <div class="gameover-stats">
+          <div class="stat-card">
+            <div class="stat-title">SCORE AKHIR</div>
+            <div id="over-final-score" class="stat-value">0</div>
+          </div>
+          <div class="stat-card cyan-card">
+            <div class="stat-title">HIGH SCORE</div>
+            <div id="over-high-score" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-title">WAVE MAKS</div>
+            <div id="over-final-level" class="stat-value">1</div>
+          </div>
+        </div>
+
+        <button id="btn-restart" class="cyber-btn accent">RESTART MISSION</button>
+      </div>
+
+      <!-- Core High Performance Canvas rendering box -->
+      <div id="canvas-container" style="flex: 1; position: relative; width: 100%; height: 100%;">
+        <canvas id="gameCanvas"></canvas>
+      </div>
+
+      <!-- Mobile Touch Gamepad Controller Overlay -->
+      <div id="mobile-controls" class="mobile-controls-wrapper hidden">
+        <!-- Direct arrows gamepad -->
+        <div class="directional-controls">
+          <button id="ctrl-left" class="control-btn" aria-label="Move Left">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <button id="ctrl-right" class="control-btn" aria-label="Move Right">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Firing trigger buttons gamepad -->
+        <div class="action-controls">
+          <button id="ctrl-fire" class="control-btn btn-action" aria-label="Fire Lasers">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="22" y1="12" x2="18" y2="12"></line>
+              <line x1="6" y1="12" x2="2" y2="12"></line>
+              <line x1="12" y1="6" x2="12" y2="2"></line>
+              <line x1="12" y1="22" x2="12" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Main JavaScript Controller Entry -->
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
